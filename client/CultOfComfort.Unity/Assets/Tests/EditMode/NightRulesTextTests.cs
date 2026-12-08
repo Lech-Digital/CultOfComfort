@@ -24,6 +24,16 @@ namespace CultOfComfort.Client.Tests
         }
 
         [Test]
+        public void GapLineAndNote_WaitingForABoon_NoCountdown()
+        {
+            // Act & Assert (rules 2: the first Nights wait for the pick)
+            Assert.AreEqual("Wave 2/3 waits for you", NightRulesText.GapLine(2, 3, 300, 0, waiting: true));
+            Assert.AreEqual("Catch your breath. Wave 2 waits until you pick a boon.", NightRulesText.GapNote(2, 300, null, waiting: true));
+            Assert.AreEqual("Hotter stones for wave 2. It comes in 3s.", NightRulesText.GapNote(2, 3, "Hotter stones", waiting: false));
+            Assert.AreEqual("Wave 2 in 15s. Pick a boon, or call it now.", NightRulesText.GapNote(2, 15, null, waiting: false));
+        }
+
+        [Test]
         public void DawnCard_LeftToTheTowers_SaysWhyOneStar()
         {
             // Arrange

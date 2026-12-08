@@ -2366,7 +2366,8 @@ namespace CultOfComfort.Client
             {
                 NextWave = _battle.CurrentWave + 1,
                 SecondsLeft = Mathf.CeilToInt(ticksLeft / (float)BalanceTable.TicksPerSecond),
-                Left = ticksLeft / (float)Battle.GapTicks,
+                Waiting = _battle.IsWaitingForBoon,
+                Left = _battle.IsWaitingForBoon ? 1f : Mathf.Min(1f, ticksLeft / (float)Math.Max(1, _battle.NextWaveAtTick - _battle.GapOpenedAtTick)),
                 Boons = _battle.BoonOffer.Select(b => (NightRulesText.BoonTitle(b), NightRulesText.BoonText(b))).ToArray(),
                 Picked = _battle.PickedBoon is { } picked ? NightRulesText.BoonTitle(picked) : null,
             };

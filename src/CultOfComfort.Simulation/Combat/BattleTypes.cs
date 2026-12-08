@@ -101,6 +101,12 @@ public sealed record BattleSetup(
     /// </summary>
     public int Rules { get; init; }
 
+    /// <summary>
+    /// Rules 2+: the breather between waves waits until a boon is picked (the first Nights, fought live). Off while away,
+    /// so a Night nobody fights still moves on.
+    /// </summary>
+    public bool WaitForBoon { get; init; }
+
     /// <summary>The third star's condition (rules 1+).</summary>
     public NightObjective Objective { get; init; }
 
@@ -182,7 +188,8 @@ public sealed record LeaderRevived(int Tick, int Health) : BattleEvent(Tick);
 public sealed record HotStonesThrown(int Tick, GridPosition Target, int EnemiesAffected) : BattleEvent(Tick);
 
 /// <summary>A wave is cleared and the next waits (rules 1+): the three boons on offer, and when it comes if not called.</summary>
-public sealed record WaveGap(int Tick, int NextWave, IReadOnlyList<Boon> Offer, int NextWaveAtTick) : BattleEvent(Tick);
+/// <param name="WaitsForPick">Rules 2: no countdown; the next wave waits for a boon (or a call).</param>
+public sealed record WaveGap(int Tick, int NextWave, IReadOnlyList<Boon> Offer, int NextWaveAtTick, bool WaitsForPick = false) : BattleEvent(Tick);
 
 public sealed record BoonPicked(int Tick, Boon Boon) : BattleEvent(Tick);
 

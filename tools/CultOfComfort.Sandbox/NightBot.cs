@@ -39,7 +39,7 @@ internal static class NightBot
                 battle.Intervene(PlayerActionType.PickBoon, new GridPosition(offer.ToList().IndexOf(best), 0));
             }
 
-            var gapAge = battle.Tick - (battle.NextWaveAtTick - Battle.GapTicks);
+            var gapAge = battle.Tick - battle.GapOpenedAtTick;
             if (gapAge >= 3 * BalanceTable.TicksPerSecond && battle.HearthHealth * 100 / battle.HearthMaxHealth >= 85)
             {
                 battle.Intervene(PlayerActionType.CallWave);

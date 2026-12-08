@@ -49,12 +49,28 @@ namespace CultOfComfort.Client
                 : $"Third star: {text} {Mark(met)}";
         }
 
+        /// <summary>The note over the boons: a countdown, or (rules 2, the first Nights) an invitation to take your time.</summary>
+        public static string GapNote(int nextWave, int secondsLeft, string picked, bool waiting)
+        {
+            if (picked != null)
+            {
+                return $"{picked} for wave {nextWave}. It comes in {secondsLeft}s.";
+            }
+
+            return waiting
+                ? $"Catch your breath. Wave {nextWave} waits until you pick a boon."
+                : $"Wave {nextWave} in {secondsLeft}s. Pick a boon, or call it now.";
+        }
+
         public static string Mark(bool met) => met ? "✓" : "(missed)";
 
-        /// <summary>The wave line in a gap: "Wave 2/3 in 8s", with the tally if any were driven off.</summary>
-        public static string GapLine(int nextWave, int waveCount, int secondsLeft, int defeated)
+        /// <summary>
+        /// The wave line in a gap: "Wave 2/3 in 8s", or "Wave 2/3 waits for you" on the first Nights (rules 2), with the
+        /// tally if any were driven off.
+        /// </summary>
+        public static string GapLine(int nextWave, int waveCount, int secondsLeft, int defeated, bool waiting = false)
         {
-            var text = $"Wave {nextWave}/{waveCount} in {secondsLeft}s";
+            var text = waiting ? $"Wave {nextWave}/{waveCount} waits for you" : $"Wave {nextWave}/{waveCount} in {secondsLeft}s";
             return defeated > 0 ? $"{text} · {defeated} driven off" : text;
         }
     }

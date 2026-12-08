@@ -151,8 +151,8 @@ public class NightTests
         var expectedPlanSeed = (ulong)(1_000_003L * 1 + 946);
         snapshot.UnseenReport.StateHashHex.Should().Be(Battle.Simulate(new NightPlan(1, expectedPlanSeed, 42, 4, 0, true,
             state.ToBattleLayout().Towers, state.ToBattleLayout().Obstacles, state.ToBattleLayout().Structures, snapshot.HearthLevel,
-            Rules: Battle.FunFirstRules, MaxWrecks: 1)
-            .ToBattleSetup(VillageMap.Demo, Array.Empty<PlayerInput>())).StateHashHex);
+            Rules: Battle.FirstNightsRules, MaxWrecks: 1)
+            .ToBattleSetup(VillageMap.Demo, Array.Empty<PlayerInput>()) with { WaitForBoon = false }).StateHashHex, "nobody is there to pick a boon: the breather doesn't wait");
     }
 
     [Fact]

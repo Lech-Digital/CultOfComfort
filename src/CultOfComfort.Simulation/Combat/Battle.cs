@@ -1699,7 +1699,7 @@ public sealed partial class Battle
         {
             outcome = BattleOutcome.Lost;
         }
-        else if ((_nextSpawnIndex == _spawns.Count && !_enemies.Any(e => e.IsActive)) || Tick + 1 >= _balance.MaxTicks)
+        else if ((_nextSpawnIndex == _spawns.Count && !_enemies.Any(e => e.IsActive)) || Tick + 1 - _waitedTicks >= _balance.MaxTicks) // rules 2: the clock stands still in a waiting breather
         {
             outcome = BattleOutcome.Won;
         }

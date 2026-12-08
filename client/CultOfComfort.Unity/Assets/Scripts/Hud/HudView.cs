@@ -36,6 +36,9 @@ namespace CultOfComfort.Client
         public int NextWave;
         public int SecondsLeft;
 
+        /// <summary>Rules 2 (the first Nights): no countdown, the wave waits until a boon is picked or it's called.</summary>
+        public bool Waiting;
+
         /// <summary>How much of the gap is left (1 → 0): the call button's ring.</summary>
         public float Left;
 
@@ -732,9 +735,7 @@ namespace CultOfComfort.Client
                 return;
             }
 
-            _gapNote.text = gap.Picked != null
-                ? $"{gap.Picked} for wave {gap.NextWave}. It comes in {gap.SecondsLeft}s."
-                : $"Wave {gap.NextWave} in {gap.SecondsLeft}s. Pick a boon, or call it now.";
+            _gapNote.text = NightRulesText.GapNote(gap.NextWave, gap.SecondsLeft, gap.Picked, gap.Waiting);
             for (var i = 0; i < _boonButtons.Length; i++)
             {
                 var on = i < gap.Boons.Length;
@@ -1066,7 +1067,7 @@ namespace CultOfComfort.Client
         public void UpdateNight(in NightHudState state)
         {
             _waveLabel.text = state.Gap != null
-                ? NightRulesText.GapLine(state.Gap.NextWave, state.WaveCount, state.Gap.SecondsLeft, state.Defeated)
+                ? NightRulesText.GapLine(state.Gap.NextWave, state.WaveCount, state.Gap.SecondsLeft, state.Defeated, state.Gap.Waiting)
                 : WaveText(state.Wave, state.WaveCount, state.Alive, state.Defeated);
             UpdateGap(state.Gap);
             _objectiveLine.text = state.Objective ?? string.Empty;

@@ -81,6 +81,8 @@ public sealed record NightPlan(
             Rules = Rules,
             Objective = Rules >= Battle.FunFirstRules ? Battle.ObjectiveFor(Night) : NightObjective.None,
             MaxWrecks = MaxWrecks,
+            // Rules 2 (0.3.0): the first Nights' breathers wait for a boon. ResolveAt turns it off for a Night fought while away.
+            WaitForBoon = Rules >= Battle.FirstNightsRules && Night <= Battle.BoonWaitNights,
 
         };
 }

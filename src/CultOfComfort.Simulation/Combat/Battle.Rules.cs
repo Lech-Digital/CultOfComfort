@@ -18,6 +18,22 @@ public sealed partial class Battle
     /// <summary>The rules this file adds (the balance version 2026.11.1).</summary>
     public const int FunFirstRules = 1;
 
+    /// <summary>
+    /// Rules 2 (0.3.0, first-session fixes): on the first Nights (<see cref="BoonWaitNights"/>) the breather waits until a
+    /// boon is picked or the wave is called; a new player reads the three notes at their own pace. The Night's five-minute
+    /// clock stands still meanwhile. Never while away: a Night nobody fights keeps the 15-second breather.
+    /// </summary>
+    public const int FirstNightsRules = 2;
+
+    /// <summary>Rules 2: Nights 1 to this one wait for the boon.</summary>
+    public const int BoonWaitNights = 3;
+
+    /// <summary>Rules 2: once a boon is picked in a waiting breather, the wave comes this soon.</summary>
+    public const int PickedLeadTicks = 3 * BalanceTable.TicksPerSecond;
+
+    /// <summary>Rules 2: a breather never waits longer than this (a phone left on the table), then the wave comes.</summary>
+    public const int BoonWaitMaxTicks = 5 * 60 * BalanceTable.TicksPerSecond;
+
     /// <summary>Rules 1: how many buildings one raider goes off the road for before it makes for the Hearth.</summary>
     public const int RaidsPerRaider = 2;
 
@@ -56,6 +72,10 @@ public sealed partial class Battle
     private Boon? _picked;
     private bool _swooned;
     private int _bestStones;
+    private bool _waitForBoon;
+    private bool _waiting;
+    private int _waitedTicks;
+    private int _gapOpenedTick;
 
     /// <summary>Which rules tonight is fought by (0: as before).</summary>
     public int Rules => _rules;
@@ -65,6 +85,15 @@ public sealed partial class Battle
 
     /// <summary>Between waves: the next one waits (rules 1+). Before the first wave too, without boons.</summary>
     public bool IsGapOpen => _rules >= FunFirstRules && _gapOpen && CurrentWave >= 1 && _offer.Count > 0;
+
+    /// <summary>Rules 2: the breather is waiting for a boon (no countdown until one is picked or the wave is called).</summary>
+    public bool IsWaitingForBoon => IsGapOpen && _waiting;
+
+    /// <summary>When the current breather opened.</summary>
+    public int GapOpenedAtTick => _gapOpenedTick;
+
+    /// <summary>Ticks the Night's clock stood still in waiting breathers (rules 2).</summary>
+    public int WaitedTicks => _waitedTicks;
 
     /// <summary>When the next wave comes if nobody calls it.</summary>
     public int NextWaveAtTick => _nextWaveAt;
@@ -121,6 +150,7 @@ public sealed partial class Battle
         _rules = setup.Rules;
         _objective = setup.Rules >= FunFirstRules ? setup.Objective : NightObjective.None;
         _maxWrecks = setup.MaxWrecks;
+        _waitForBoon = setup.Rules >= FirstNightsRules && setup.WaitForBoon;
         if (_rules < FunFirstRules)
         {
             return;
@@ -151,6 +181,7 @@ public sealed partial class Battle
             CurrentWave = _spawns[_nextSpawnIndex].Wave;
             _waveStartTick = Tick;
             _gapOpen = false;
+            _waiting = false;
             ActiveBoon = _picked;
             _picked = null;
             _offer.Clear();
@@ -192,6 +223,11 @@ public sealed partial class Battle
             }
         }
 
+        if (_waiting && _gapOpen)
+        {
+            _waitedTicks++; // the five-minute clock stands still while the breather waits (rules 2)
+        }
+
         if (ActiveBoon == Boon.Umbrellas && !_gapOpen && (Tick - _waveStartTick) % MendEveryTicks == MendEveryTicks - 1)
         {
             foreach (var structure in _structures)
@@ -218,11 +254,13 @@ public sealed partial class Battle
         else if (!_gapOpen && waveSpent && _nextSpawnIndex < _spawns.Count && cleared)
         {
             _gapOpen = true;
-            _nextWaveAt = Tick + GapTicks;
+            _gapOpenedTick = Tick;
+            _waiting = _waitForBoon;
+            _nextWaveAt = Tick + (_waiting ? BoonWaitMaxTicks : GapTicks);
             ActiveBoon = null; // a boon lasts its wave
             _offer.Clear();
             _offer.AddRange(BoonsFor(_seed, CurrentWave + 1));
-            _tickEvents.Add(new WaveGap(Tick, CurrentWave + 1, _offer.ToList(), _nextWaveAt));
+            _tickEvents.Add(new WaveGap(Tick, CurrentWave + 1, _offer.ToList(), _nextWaveAt, _waiting));
         }
     }
 
@@ -235,6 +273,7 @@ public sealed partial class Battle
         }
 
         _nextWaveAt = Tick;
+        _waiting = false;
         EarlyCalls++;
         _tickEvents.Add(new WaveCalled(Tick, CurrentWave + 1));
     }
@@ -248,6 +287,12 @@ public sealed partial class Battle
         }
 
         _picked = _offer[index];
+        if (_waiting)
+        {
+            _waiting = false; // rules 2: picked, so the wave comes shortly
+            _nextWaveAt = Math.Min(_nextWaveAt, Tick + PickedLeadTicks);
+        }
+
         _tickEvents.Add(new BoonPicked(Tick, _picked.Value));
     }
 
@@ -302,5 +347,10 @@ public sealed partial class Battle
         _hasher.Add(ActiveBoon.HasValue ? (int)ActiveBoon.Value + 1 : 0);
         _hasher.Add(EarlyCalls);
         _hasher.Add(_lastSpawnTick);
+        if (_rules >= FirstNightsRules)
+        {
+            _hasher.Add(_waiting ? 1 : 0);
+            _hasher.Add(_waitedTicks);
+        }
     }
 }

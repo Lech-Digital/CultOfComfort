@@ -1446,7 +1446,7 @@ public sealed partial class BaseState
             EnemySpeedPercent: SeasonBook.EnemySpeedPercent(season),
             DefenderDamagePercent: Standing(BuildingType.BellTower) ? _table.BellDefenderPercent : 0,
             SalvagePercent: SeasonBook.SalvagePercent(season),
-            Rules: Battle.FunFirstRules,
+            Rules: Battle.FirstNightsRules, // 0.3.0: the first Nights' breathers wait for a boon (rules 1 replays as it was)
             MaxWrecks: night == 1 ? 1 : 0); // the first Night teaches Repair with one wreck, not six (spec 2026-11-17 fun first, decision 2)
     }
 
@@ -1553,7 +1553,8 @@ public sealed partial class BaseState
     private NightReport ResolveAt(IReadOnlyList<PlayerInput> inputs, DateTimeOffset at, bool whileAway)
     {
         var plan = _night!;
-        var battle = new Battle(plan.ToBattleSetup(_map, inputs));
+        var setup = plan.ToBattleSetup(_map, inputs);
+        var battle = new Battle(whileAway ? setup with { WaitForBoon = false } : setup); // nobody there to pick a boon
         var result = battle.RunToCompletion();
         var wrecked = new List<int>();
         foreach (var structure in battle.Structures)
