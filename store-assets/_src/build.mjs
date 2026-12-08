@@ -1,5 +1,6 @@
 // Generates the Play Store feature graphic and phone screenshots from HTML via headless Chrome.
-//   node store-assets/_src/build.mjs
+//   node store-assets/_src/build.mjs              the feature graphic and phone/ from shots/
+//   node store-assets/_src/build.mjs 0.3.0        only phone-0.3.0/ from shots-0.3.0/ (the 0.3.0 emulator captures)
 // Screens are real captures from the phone (shots/, see ../PLAY-LISTING.md); a screen whose capture is missing is
 // skipped. Every headline must be true of the build being published.
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
@@ -33,7 +34,7 @@ body{position:relative;font-family:'Fell',Georgia,serif;color:${T.parchment};
 const png = (path) => `data:image/png;base64,${readFileSync(path).toString('base64')}`;
 
 // ---------- feature graphic (1024×500): a close Night, the Hearth's glow and the fire (spec 2026-11-17 fun first, F5) ----------
-const nightShot = join(HERE, 'shots', 'night.png');
+const nightShot = join(HERE, 'shots', 'night.png'); // the feature graphic stays 0.2.0's
 const feature = doc(1024, 500, `
 <img src="${png(nightShot)}" style="position:absolute;inset:0;width:1024px;height:500px;object-fit:cover;object-position:50% 40%;">
 <div style="position:absolute;inset:0;background:linear-gradient(90deg, rgba(20,16,30,.96) 0%, rgba(20,16,30,.85) 38%, rgba(20,16,30,.15) 66%, transparent 100%);"></div>
@@ -74,15 +75,30 @@ const SCREENS = [
   ['8-festival', 'Seven themed days', 'every week.', 'The Comfort Festival: three rewards a day for coming back.', 'festival'],
 ];
 
-const jobs = [['feature', feature, 1024, 500, 'feature-1024x500.png']];
-for (const [name, top, accent, sub, capture] of SCREENS) {
-  const file = join(HERE, 'shots', `${capture}.png`);
+// 0.3.0: retaken on the emulator (coc-play, 1080×2424) from the build going out; the hook first (a bright Night),
+// then the spa growing, the Prophet, the breather, the world, the towers.
+const SCREENS_030 = [
+  ['1-night', 'When the raiders come,', 'hold the Hearth.', 'Towers, mud and a bag of hot stones. Live tower defense at night.', 'night'],
+  ['2-before-after', 'From a muddy camp', 'to a comfy spa.', 'Build by day out of junk and basic physics. It grows while you are away.', 'before-after'],
+  ['3-prophet', 'Your Prophet fights', 'in a bathrobe.', 'Walk him into the fight, throw Hot Stones, shout through the Phantom Voice.', 'prophet'],
+  ['4-boons', 'Catch your breath,', 'pick a boon.', 'Between waves, a boon for the next one. Your first Nights wait for you.', 'boons'],
+  ['5-village', 'Build a spa', 'out of junk.', 'Woodcutters, peat cuts, cottages and a Hearth that keeps growing.', 'village'],
+  ['6-world', 'Preach across', 'the valley.', 'Send preachers, win the faith, and keep the lord calm. Wandering cults preach too.', 'world'],
+];
+const SET = process.argv[2];
+const shotsDir = SET ? `shots-${SET}` : 'shots';
+const phoneDir = SET ? `phone-${SET}` : 'phone';
+mkdirSync(join(ROOT, phoneDir), { recursive: true });
+
+const jobs = SET ? [] : [['feature', feature, 1024, 500, 'feature-1024x500.png']];
+for (const [name, top, accent, sub, capture] of SET ? SCREENS_030 : SCREENS) {
+  const file = join(HERE, shotsDir, `${capture}.png`);
   if (!existsSync(file)) {
-    console.log(`skip phone-${name}: no shots/${capture}.png yet`);
+    console.log(`skip phone-${name}: no ${shotsDir}/${capture}.png yet`);
     continue;
   }
 
-  jobs.push([name, phone(top, accent, sub, png(file)), PW, PH, `phone/phone-${name}.png`]);
+  jobs.push([SET ? `${SET}-${name}` : name, phone(top, accent, sub, png(file)), PW, PH, `${phoneDir}/phone-${name}.png`]);
 }
 
 for (const [name, html, w, h, out] of jobs) {

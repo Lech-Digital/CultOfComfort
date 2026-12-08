@@ -190,6 +190,11 @@ namespace CultOfComfort.Client
         private readonly Button _paintDone;
         private readonly Button _repairAll;
         private readonly VisualElement _ghostActions;
+
+        /// <summary>A finger is down on ✓ ✗ Turn: the buttons hold still until it lifts (see <see cref="ShowGhostActions"/>).</summary>
+        private bool _ghostPressed;
+
+        private float _ghostPressedAt;
         private readonly Button _ghostConfirm;
         private readonly Button _ghostRotate;
         private readonly Label _ghostProblem;
@@ -409,6 +414,16 @@ namespace CultOfComfort.Client
             _ghostProblem.pickingMode = PickingMode.Ignore;
             _ghostActions.Add(buttons);
             _ghostActions.Add(_ghostProblem);
+            // The first ✓ was sometimes ignored (review 2026-11-19): the buttons follow the ghost every frame, and when the
+            // camera was still easing (or the warning line came or went) the ✓ slid out from under the finger between press
+            // and release, so the click never landed. They hold still while pressed.
+            _ghostActions.RegisterCallback<PointerDownEvent>(_ =>
+            {
+                _ghostPressed = true;
+                _ghostPressedAt = Time.realtimeSinceStartup;
+            }, TrickleDown.TrickleDown);
+            _ghostActions.RegisterCallback<PointerUpEvent>(_ => _ghostPressed = false, TrickleDown.TrickleDown);
+            _ghostActions.RegisterCallback<PointerCancelEvent>(_ => _ghostPressed = false, TrickleDown.TrickleDown);
             Show(_ghostActions, false);
             // The Prophet's errand: a sticky note under the frame (spec 2026-10-13 first-hour arc).
             _errand = new Button(() => ErrandClicked?.Invoke()) { name = "errand-note" };
@@ -962,7 +977,14 @@ namespace CultOfComfort.Client
             Show(_ghostActions, ghost != null && !sheetOpen);
             if (ghost == null || sheetOpen)
             {
+                _ghostPressed = false;
                 return;
+            }
+
+            if (_ghostPressed && Time.realtimeSinceStartup - _ghostPressedAt < 1.5f) // a lost "up" never pins them for long
+            {
+                _ghostConfirm.SetEnabled(problem == null);
+                return; // a finger is on the buttons: don't move them from under it
             }
 
             // Under the ghost, centred, never on it: a finger dragging the ghost must find the ghost (owner 2026-10-16).
