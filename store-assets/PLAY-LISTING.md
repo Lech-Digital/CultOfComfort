@@ -1,7 +1,12 @@
-# Cult of Comfort — Play Console, ready to paste (open testing, 0.1.0)
+# Cult of Comfort — Play Console, ready to paste (listing of 0.3.0)
 
 Everything Play Console asks for, in the order it asks. Every sentence must be true of the build being published
-(checked against the code on 2026-10-20, see the end). Lengths are checked by `node store-assets/_src/count.mjs`.
+(checked against the code on 2026-10-20 and again for 0.3.0 on 2026-12-08, see the end). Lengths are checked by
+`node store-assets/_src/count.mjs`.
+
+**Play metadata policy** (keep it when editing): no emoji or ALL CAPS shouting in the name or short description; no
+ranking or price words ("best", "#1", "free", "top", "new", "sale"); no calls to action ("download now", "install");
+no other apps' or games' names; no keyword lists; no testimonials; every claim true of the build.
 
 Package `com.lechdigital.cultofcomfort` · upload: `client/CultOfComfort.Unity/Builds/Android/CultOfComfort.aab`
 (build: see "Release build" below).
@@ -12,7 +17,7 @@ Package `com.lechdigital.cultofcomfort` · upload: `client/CultOfComfort.Unity/B
 
 | Field | Answer |
 |---|---|
-| App name | Cult of Comfort: Tower Defense |
+| App name | Cult of Comfort: Tower Defense (created as; the listing's name is now §2's) |
 | Default language | English (United States) – en-US |
 | App or game | Game |
 | Free or paid | Free |
@@ -20,20 +25,19 @@ Package `com.lechdigital.cultofcomfort` · upload: `client/CultOfComfort.Unity/B
 
 ## 2. Store listing → Main store listing
 
-### App name — 30 / 30
+### App name — 28 / 30
 
 ```
-Cult of Comfort: Tower Defense
+Cult of Comfort: Spa Defense
 ```
 
-Why: "tower defense" is the genre people type; the brand comes first so it still reads as a name.
-Alternate if you'd rather lead on building: `Cult of Comfort: Village Defense` is 32, too long;
-`Cult of Comfort: Base Builder` (29) is the best second choice.
+Why (0.3.0 ASO, owner 2026-12-08): "spa" is the hook nobody else in tower defense has, "defense" keeps the genre
+people type. Was `Cult of Comfort: Tower Defense` (0.1.0 to 0.2.1).
 
 ### Short description — counted by count.mjs
 
 ```
-Build a cozy medieval village by day. Defend it with towers when raiders come.
+Build a comfy medieval spa. Defend it from raiders with towers and hot stones.
 ```
 
 ### Full description — counted by count.mjs
@@ -41,17 +45,19 @@ Build a cozy medieval village by day. Defend it with towers when raiders come.
 ```
 Stuck in the year 950, a cynical time traveler does the only sensible thing: builds an absurdly comfortable spa out of junk and basic physics. Your village runs on comfort. The neighbors would like to take it.
 
-Cult of Comfort is a medieval village builder with tower defense. Build and upgrade by day. When the raiders come, hold the road at night.
+Cult of Comfort is a medieval spa builder with tower defense. Build and upgrade by day. When the raiders come, hold the road at night with towers, mud and a bag of hot stones.
 
-BUILD A VILLAGE THAT RUNS ON COMFORT
-• Bathhouses, beehives, a tavern, a bell tower, woodcutters, peat cuts and a blacksmith.
+BUILD A SPA THAT RUNS ON COMFORT
+• Bathhouses, saunas, beehives, a tavern, a bell tower, woodcutters, peat cuts and a blacksmith.
 • Gather Timber, Peat, Scrap and Devotion. They keep coming in while you are away.
-• Grow the Hearth through five levels, up to a golden dome.
+• Grow the Hearth through five levels, up to a golden dome. The first three come on your first day.
 • Put your cultists to work, and give named villagers the jobs they are best at.
-• Big upgrades take hours, the top ones days: a village you come back to, not one you finish in an evening.
+• Later upgrades take hours, the top ones days: a village you come back to, not one you finish in an evening.
 
 TOWER DEFENSE AT NIGHT
 • Raids come down the roads into your village, and your towers fight live.
+• Walk the Prophet into the fight in his bathrobe: throw Hot Stones, open the sluice, shout through the Phantom Voice.
+• Between waves, catch your breath and pick a boon for the next one, or call it early for more Scrap.
 • Place towers anywhere, turn them to face the road, upgrade them, or pack them all up and start again.
 • Build a Guardhouse: its wardens man the towers or fight in the street.
 • Lay a mud trap or a decoy duck at dusk to turn a hard night.
@@ -67,7 +73,7 @@ YOU DECIDE WHEN TO FIGHT
 A PROPHET, A VALLEY, A WORLD
 • Your Prophet fights at night, earns experience, climbs ten levels and picks perks.
 • Send preachers across the world map, and pay tithes to keep the lords calm.
-• Your cult shares the world with other players' cults.
+• Rival cults wander the world map and preach where you preach: win the valley's faith before they do.
 • Seasons change the valley and the raids: spring floods a bridge, winter ices the river.
 
 A REASON TO COME BACK
@@ -78,14 +84,88 @@ A REASON TO COME BACK
 
 FAIR BY DESIGN
 • Every raid is replayed on the server from what you did, so nobody can fake a result.
-• No ads.
+• No ads. No purchases.
 • Sign in with Google to keep your village on any phone. Without it, you can still play.
 
-Cult of Comfort is in open testing. It is free, and it is still growing: tell us what you think from the Play Store or at andrzej@lechdigital.nl.
+Cult of Comfort is still growing: tell us what you think from the Play Store or at andrzej@lechdigital.nl.
 ```
 
-Keywords it covers without stuffing: tower defense, village builder, base building, medieval, strategy, cozy,
+Keywords it covers without stuffing: spa, tower defense, village builder, base building, medieval, strategy, cozy,
 raids, defend, upgrade, offline progress ("keep coming in while you are away").
+
+The owner's brief for 0.3.0 asked for "rival cults raid you". The cults on the world map don't raid in 0.3.0 (the raids
+are the lord's men; a cult's raid is only a design note, `docs/superpowers/specs/2026-12-08-ghost-raids-design-note.md`),
+so the line says what they do: they preach where you preach. Change it if ghost raids ship.
+
+## 2b. Store listing → Translations → Polish (pl-PL)
+
+Hand-written, not machine-translated: the game's own voice (dry, a little cheeky), Polish word order, no anglicisms
+where a Polish word exists. "Spa" stays (it is Polish too). Lengths are checked by `count.mjs`.
+
+### Nazwa aplikacji (pl-PL) — 30 / 30
+
+```
+Cult of Comfort: Obrona Wioski
+```
+
+### Krótki opis (pl-PL)
+
+```
+Zbuduj średniowieczne spa ze złomu. Broń go wieżami, gdy nadciągną najeźdźcy.
+```
+
+### Pełny opis (pl-PL)
+
+```
+Rok 950. Cyniczny podróżnik w czasie utknął w średniowieczu i robi jedyną rozsądną rzecz: buduje absurdalnie wygodne spa ze złomu i podstaw fizyki. Wioska żyje z wygody. Sąsiedzi chętnie by ją przejęli.
+
+Cult of Comfort to budowanie średniowiecznego spa połączone z obroną wieżami. Za dnia budujesz i ulepszasz. Kiedy nadciągną najeźdźcy, nocą trzymasz drogę: wieże, błoto i worek gorących kamieni.
+
+SPA, KTÓRE DZIAŁA NA WYGODZIE
+• Łaźnie, sauna, ule, karczma, dzwonnica, drwale, torfowiska i kuźnia.
+• Zbierasz drewno, torf, złom i pobożność. Przybywa ich także wtedy, gdy cię nie ma.
+• Palenisko rośnie przez pięć poziomów, aż do złotej kopuły. Pierwsze trzy zdobędziesz już pierwszego dnia.
+• Zagoń kultystów do roboty, a mieszkańcom z imienia daj prace, w których są najlepsi.
+• Późniejsze ulepszenia trwają godziny, największe dni. Do tej wioski się wraca, nie kończy się jej w jeden wieczór.
+
+OBRONA WIEŻAMI NOCĄ
+• Najeźdźcy idą drogami prosto do wioski, a twoje wieże walczą na żywo.
+• Wyślij Proroka do walki w szlafroku: rzucaj gorące kamienie, otwieraj śluzę, krzycz Widmowym Głosem.
+• Między falami złap oddech i wybierz wsparcie na następną albo wezwij ją wcześniej po więcej złomu.
+• Stawiaj wieże gdzie chcesz, obracaj je w stronę drogi, ulepszaj albo zwiń wszystkie i zacznij od nowa.
+• Zbuduj wartownię: jej strażnicy obsadzą wieże albo wyjdą walczyć na ulicę.
+• O zmierzchu połóż pułapkę z błota albo kaczkę-wabik i odwróć losy trudnej nocy.
+• Trzy drogi, na każdej inni najeźdźcy. Od czwartego poziomu Paleniska zamkniesz mosty bramą.
+• Najeźdźcy niszczą to, co stoi przy drodze. Ruiny wyglądają jak ruiny, dopóki ich nie naprawisz.
+
+TY DECYDUJESZ, KIEDY WALCZYĆ
+• Napięcie rośnie z czasem. Gdy jest dość wysokie, najazd zostaje zapowiedziany z kilkugodzinnym wyprzedzeniem.
+• Przygotuj się i zapal lampy, kiedy ci pasuje.
+• Po nocy wioska jest przez jakiś czas pod ochroną.
+• Nie ma cię, gdy przyjdą? Wieże walczą same, a potem dostajesz raport.
+
+PROROK, DOLINA, ŚWIAT
+• Prorok walczy nocą, zdobywa doświadczenie, wspina się przez dziesięć poziomów i wybiera atuty.
+• Wysyłaj kaznodziejów na mapę świata i płać dziesięcinę, żeby panowie się nie wściekali.
+• Wędrowne kulty krążą po mapie i nauczają tam, gdzie ty. Zdobądź wiarę doliny przed nimi.
+• Pory roku zmieniają dolinę i najazdy: wiosną woda zalewa most, zimą rzeka zamarza.
+
+PO CO WRACAĆ
+• Festiwal Wygody: każdy dzień tygodnia ma swój motyw i trzy nagrody.
+• Szlak Pielgrzymów: niekończąca się drabina nocnych wyzwań, a co piąty etap to boss.
+• Goście: w ciągu dnia zjawia się pielgrzym, domokrążca albo zagubiona owca.
+• Witaj z powrotem: co wioska wyprodukowała, kto się wprowadził i co zostało ukończone pod twoją nieobecność.
+
+UCZCIWIE Z ZAŁOŻENIA
+• Każdy najazd jest odtwarzany na serwerze z twoich ruchów, więc wyniku nie da się podrobić.
+• Bez reklam. Bez zakupów.
+• Zaloguj się przez Google, żeby mieć wioskę na każdym telefonie. Bez logowania też zagrasz.
+
+Gra wciąż rośnie. Napisz, co o niej myślisz, w Sklepie Play albo na andrzej@lechdigital.nl.
+```
+
+Note: the game itself is in English only. Play shows the Polish listing to Polish users; that is allowed, but the
+first line of the Polish description could say so if reviews ask ("Gra jest po angielsku."). Not added yet: owner's call.
 
 ## 3. Store listing → Graphics
 
@@ -263,3 +343,15 @@ higher `-versionCode`.
 - Comfort Festival (a theme a day, three tiers), Pilgrims' Way (boss every fifth stage), visitors, Welcome back.
 - Server replay of every Night (ADR 0002); Google sign-in optional (ADR 0007).
 - Shared world with generated cult names (spec shared world; `WorldLedger`, `BotCults`).
+
+## Claims checked for 0.3.0 (2026-12-08)
+
+- "Spa", "hot stones": the Bathhouse and Sauna; Hot Stones is the Prophet's skill (`Battle.ThrowHotStones`).
+- "The first three [Hearth levels] come on your first day": Hearth 3 at 2.1 h in the pace bot (`village-2026.12.08`).
+- "Between waves … pick a boon … or call it early for more Scrap": rules 1 and 2 (`Battle.Rules.cs`).
+- "Walk the Prophet into the fight in his bathrobe": the F1 remodel (bathrobe, teal T-shirt, pink sunglasses).
+- "Rival cults wander the world map and preach where you preach": bot cults (ADR 0008), labelled "Wandering cult" in
+  the game since 0.3.0. No claim that they are players, and none that they raid.
+- "No purchases": no billing package in the client (the Shop is the in-game Market).
+- Removed: "Your cult shares the world with other players' cults" (there are no other players yet) and "in open
+  testing".
