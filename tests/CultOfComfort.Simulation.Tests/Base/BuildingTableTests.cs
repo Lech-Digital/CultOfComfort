@@ -16,8 +16,9 @@ public class BuildingTableTests
         hearth.MaxLevel.Should().Be(5); // 2026-10-20: across the river
         hearth.Levels[1].Cost.Should().Be(new ResourceBag(450, 0, 50, 0)); // village-2026.10.4: the tutorial step
         hearth.Levels[1].BuildSeconds.Should().Be(600);
-        hearth.Levels[2].Cost.Should().Be(new ResourceBag(1200, 150, 200, 100)); // 2026-10-16 first day: ~7 h for an errand player, not ~30
-        hearth.Levels[2].BuildSeconds.Should().Be(6 * 60 * 60); // 2026-10-20 long builds: hours, then days
+        hearth.Levels[2].Cost.Should().Be(new ResourceBag(600, 100, 150, 50)); // village-2026.12.08: within the first two hours of play
+        hearth.Levels[2].BuildSeconds.Should().Be(20 * 60); // village-2026.12.08: was 6 h
+        hearth.Levels[3].BuildSeconds.Should().Be(24 * 60 * 60, "later pacing is kept");
         hearth.Levels[4].BuildSeconds.Should().Be(3 * 24 * 60 * 60);
         BuildingTable.Default.HearthStorageCaps.Should().Equal(1000, 2500, 6000, 12000, 25000);
         BuildingTable.Default.StartingStock.Should().Be(new ResourceBag(500, 60, 380, 0));

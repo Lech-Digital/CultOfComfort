@@ -213,7 +213,7 @@ public class ErrandTests
     {
         // Act
         var errands = ErrandBook.Default.Errands;
-        var hearthOne = errands.TakeWhile(e => !(e.Goal == ErrandGoal.HearthLevel && e.Target == 2)).Append(errands.First(e => e.Goal == ErrandGoal.HearthLevel));
+        var hearthOne = errands.TakeWhile(e => !(e.Goal == ErrandGoal.HearthLevel && e.Target == 2));
 
         // Assert
         errands.Should().HaveCount(28); // 2026-11-18 fun first E: the five builds before the first Night became the micro-raid and two choices
@@ -226,6 +226,7 @@ public class ErrandTests
         errands.Should().Contain(e => e.Goal == ErrandGoal.WinRaid, "the 12-hour shield after a Night makes a won raid a next-session goal");
         errands.Should().Contain(e => e.Goal == ErrandGoal.HearthLevel && e.Target == 4, "Hearth 4 is the next goal after Hearth 3 (2026-10-16)");
         hearthOne.Sum(e => e.Reward.Timber).Should().Be(370, "the Hearth 1 errands bridge the 450 Timber Hearth 2 after a starter village (and pay the hut back)");
+        errands.First(e => e.Id == "hearth-2").Reward.Timber.Should().Be(200, "errands-2026.12.08: Hearth 2 pays towards the next stretch (Hearth 3 within two hours of play)");
         var night = errands.ToList().FindIndex(e => e.Goal == ErrandGoal.SurviveNight);
         errands.Take(night).Select(e => e.Type).Should().Contain(BuildingType.SlurryChute, "the first Night is defended");
         errands.ToList().FindIndex(e => e.Type == BuildingType.Gate).Should().BeGreaterThan(errands.ToList().FindIndex(e => e.Type == BuildingType.SaplingFlinger),
@@ -241,6 +242,6 @@ public class ErrandTests
 
         // Assert
         levels.Select(l => l.PerHour).Should().Equal(10, 18, 28);
-        BuildingTable.Default.Version.Should().Be("village-2026.11.18");
+        BuildingTable.Default.Version.Should().Be("village-2026.12.08");
     }
 }
