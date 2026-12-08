@@ -32,10 +32,12 @@ services:
       Village__AllowDevelopmentCommands: "false"
       # Sign in with Google (ADR 0007): the Web client id from Google Cloud project cult-of-comfort. Public, not a secret.
       Auth__GoogleClientIds__0: "306329299380-ldti7e8ln5afc69r6mm3g64ldjgfipfu.apps.googleusercontent.com"
-      # App versions (/api/app-version): the newest version code on Play, and the oldest this server serves (2 = 0.2.0,
-      # rules 1). Raise Latest with each release; raise Minimum when the server stops understanding an older client.
-      AppUpdates__Latest: "3"
-      AppUpdates__Minimum: "2"
+      # App versions (/api/app-version): the newest version code on Play, and the oldest this server serves (4 = 0.3.0:
+      # rules 2 and village-2026.12.08; an older client plans its Nights and timers by the old rules). Raise Latest with
+      # each release; raise Minimum when the server stops understanding an older client. Deploy this only once 0.3.0 is
+      # live on Play, or 0.2.x players are told to update to a version they can't get yet.
+      AppUpdates__Latest: "4"
+      AppUpdates__Minimum: "4"
     volumes:
       - cultofcomfort-data:/data
     networks:
