@@ -128,7 +128,7 @@ namespace CultOfComfort.Client
             {
                 model.Nodes.Add(new MapNodeModel
                 {
-                    Id = -(++camp), Name = cult.name, Kind = "Rival cult", Icon = "cult", At = At(cult.q, cult.r, cq, cr, radius), Q = cult.q, R = cult.r,
+                    Id = -(++camp), Name = cult.name, Kind = CultKind(cult), Icon = "cult", At = At(cult.q, cult.r, cq, cr, radius), Q = cult.q, R = cult.r,
                     Influence = 0, Reachable = false, RivalShare = 100, RivalColour = cult.colour, Camp = true, CultId = cult.id,
                 });
             }
@@ -192,6 +192,15 @@ namespace CultOfComfort.Client
         }
 
         /// <summary>The card for a tapped place (or camp, or your village), with who holds what there.</summary>
+        /// <summary>
+        /// The world's bot cults (ADR 0008) are said to be what they are (0.3.0): wandering cults the game runs, not
+        /// players. A cult with a village behind it is a rival cult.
+        /// </summary>
+        public static string CultKind(WorldCultDto cult) => cult.bot ? "Wandering cult" : "Rival cult";
+
+        public const string WanderingCultLine =
+            "A wandering cult: no village, no Hearth, only a cart, a kettle and strong opinions. The game runs it, not a player. They preach where you preach; the faithful split between you.";
+
         public static NodeCardModel Card(BaseSnapshot snapshot, BuildingTable table, WorldDto world, int nodeId, int preacherId = 0)
         {
             var map = MapFor(world);
@@ -206,8 +215,8 @@ namespace CultOfComfort.Client
                 var camp = cults.Values.Where(c => c.id != world.cultId).OrderBy(c => c.id, StringComparer.Ordinal).ElementAtOrDefault(-nodeId - 1);
                 return new NodeCardModel
                 {
-                    Title = camp?.name ?? "A rival cult", Kind = "Rival cult",
-                    Lines = { "Another cult with its own ideas about comfort. They preach where you preach; the faithful split between you." },
+                    Title = camp?.name ?? "A rival cult", Kind = camp != null ? CultKind(camp) : "Rival cult",
+                    Lines = { camp?.bot == true ? WanderingCultLine : "Another player's cult, with its own ideas about comfort. They preach where you preach; the faithful split between you." },
                 };
             }
 

@@ -89,6 +89,30 @@ namespace CultOfComfort.Client.Tests
         }
 
         [Test]
+        public void Build_BotAndPlayerCamps_BotsAreWanderingCultsNotPlayers()
+        {
+            // Arrange — one bot cult (ADR 0008) and one player's cult in the window.
+            var probe = OnTheWorld();
+            var bot = new WorldCultDto { id = "bot-001", name = "The Damp Brethren", q = probe.World.q + 3, r = probe.World.r, colour = 4, bot = true };
+            var human = new WorldCultDto { id = "abc", name = "The Snug Sock Society", q = probe.World.q - 3, r = probe.World.r, colour = 2 };
+            var (snapshot, world, _) = OnTheWorld(rivals: new List<WorldCultDto> { bot, human });
+
+            // Act
+            var model = SharedWorldPresenter.Build(snapshot, Rich(), world, snapshot.AsOfUtc);
+            var botNode = model.Nodes.Single(n => n.Camp && n.CultId == "bot-001");
+            var humanNode = model.Nodes.Single(n => n.Camp && n.CultId == "abc");
+            var botCard = SharedWorldPresenter.Card(snapshot, Rich(), world, botNode.Id);
+            var humanCard = SharedWorldPresenter.Card(snapshot, Rich(), world, humanNode.Id);
+
+            // Assert
+            Assert.AreEqual("Wandering cult", botNode.Kind);
+            Assert.AreEqual("Rival cult", humanNode.Kind);
+            Assert.AreEqual("Wandering cult", botCard.Kind);
+            StringAssert.Contains("not a player", botCard.Lines[0], "a bot never passes for a player");
+            StringAssert.Contains("player's cult", humanCard.Lines[0]);
+        }
+
+        [Test]
         public void Card_PlaceOutOfReach_NoPreaching()
         {
             // Arrange — Hearth 2 reaches 3 hexes.
