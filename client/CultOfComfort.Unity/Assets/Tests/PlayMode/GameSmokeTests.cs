@@ -84,8 +84,16 @@ namespace CultOfComfort.Client.Tests
             Time.captureDeltaTime = 1f / 60f; // phone-sized frames, as fast as the editor can run them
             game.StartNight();
             var timeout = Time.realtimeSinceStartup + 360f; // a Night with gaps between its waves runs about three minutes (fun first C)
+            var battleField = typeof(GameController).GetField("_battle", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
             while (game.Phase != GamePhase.Dawn && Time.realtimeSinceStartup < timeout)
             {
+                // Rules 2: the first Nights' breathers wait for a boon, so pick one as a player would (only a boon: the
+                // Prophet stays put and the raiders still reach the Hearth).
+                if (battleField.GetValue(game) is CultOfComfort.Simulation.Combat.Battle { IsWaitingForBoon: true, PickedBoon: null } battle)
+                {
+                    battle.Intervene(CultOfComfort.Simulation.Combat.PlayerActionType.PickBoon, default);
+                }
+
                 yield return null;
             }
 
