@@ -180,7 +180,7 @@ namespace CultOfComfort.Client
             return done.Task;
         }
 
-        private static long VersionCode()
+        internal static long VersionCode()
         {
             using (var unity = new AndroidJavaClass("com.unity3d.player.UnityPlayer"))
             using (var activity = unity.GetStatic<AndroidJavaObject>("currentActivity"))

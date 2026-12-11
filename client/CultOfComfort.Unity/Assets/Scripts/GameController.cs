@@ -68,6 +68,7 @@ namespace CultOfComfort.Client
         private Season? _seasonSeen;
         private bool _trialMode;          // the fight on is a stage of the Pilgrims' Way, not a Night
         private CommandOutcome _trialOutcome;
+        private bool _reviewEarned; // this Dawn follows a confirmed win: Play's review may be asked back in the village
         private WeatherView _weather;
         private long _greetedVisitorSlot = -1;
         private NightPlan _plan;
@@ -2503,6 +2504,14 @@ namespace CultOfComfort.Client
                 VillageFailed(e);
             }
 
+            // A win the village confirmed (a won Night, a cleared Pilgrims' stage past the locals) counts towards the review.
+            _reviewEarned = LastNightVerified == true
+                && (_trialMode ? _plan.Night > 0 && (_trialOutcome?.Report?.Stars ?? 0) >= 1 : _battle.Result.Outcome == BattleOutcome.Won);
+            if (_reviewEarned)
+            {
+                StoreReview.RecordWin();
+            }
+
             var prophet = _snapshot?.Prophet;
             var dawn = DawnCard.Build(_battle.Result, _lastReport, _trialMode ? _plan.Night : (int?)null, _trialOutcome?.Collected ?? default, NextStageAfterDawn(),
                 Ruler.Cap(Ruler.Short), _battle.Objective, _battle.InputLog.Count > 0, prophet?.Choice != null ? prophet.Level : (int?)null);
@@ -2533,12 +2542,14 @@ namespace CultOfComfort.Client
         /// <summary>The Dawn card's Next: back to the village, then straight on to the next Pilgrims' stage.</summary>
         private async void OnNextStage()
         {
-            await BackToDuskAsync();
+            await BackToDuskAsync(goingOn: true);
             StartTrial();
         }
 
-        private async Task BackToDuskAsync()
+        private async Task BackToDuskAsync(bool goingOn = false)
         {
+            var askForReview = _reviewEarned && !goingOn; // never as the next stage starts
+            _reviewEarned = false;
             var report = _lastReport;
             var acknowledge = _showingReport;
             _lastReport = null;
@@ -2562,6 +2573,11 @@ namespace CultOfComfort.Client
                     : $"The pilgrims turned back at stage {_plan.Night}. Rearrange, and try again.");
                 _trialOutcome = null;
                 RefreshVillage();
+                if (askForReview)
+                {
+                    StoreReview.AskIfEarned();
+                }
+
                 return;
             }
 
@@ -2577,6 +2593,10 @@ namespace CultOfComfort.Client
 
                 _night = (_snapshot?.LastNightRecorded ?? 0) + 1;
                 RefreshVillage();
+                if (askForReview)
+                {
+                    StoreReview.AskIfEarned(); // back in the village after a won Night: Play's review, if the policy allows
+                }
             }
             catch (OperationCanceledException)
             {
