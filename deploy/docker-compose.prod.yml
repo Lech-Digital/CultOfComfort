@@ -36,7 +36,7 @@ services:
       # rules 2 and village-2026.12.08; an older client plans its Nights and timers by the old rules). Raise Latest with
       # each release; raise Minimum when the server stops understanding an older client. Deploy this only once 0.3.0 is
       # live on Play, or 0.2.x players are told to update to a version they can't get yet.
-      AppUpdates__Latest: "4"
+      AppUpdates__Latest: "5"
       AppUpdates__Minimum: "4"
     volumes:
       - cultofcomfort-data:/data
